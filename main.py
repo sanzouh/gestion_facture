@@ -237,20 +237,33 @@ class MainApplication:
         success, data = self.db.login_user(username, password, machine_name)
 
         if success:
-            if data['role'] == 'admin':
+            if not isinstance(data, dict):
+                messagebox.showerror("Erreur", "Données de session invalides")
+                return
+
+            role = data.get('role')
+            if role == 'admin':
                 messagebox.showinfo("Info", "Ce compte est administrateur.\nUtilisez le mode Administrateur.")
+                return
+
+            user_name = data.get('username')
+            token = data.get('token')
+            user_id = data.get('id')
+            if not user_name or not token or not user_id:
+                messagebox.showerror("Erreur", "Données utilisateur manquantes")
                 return
 
             # Ouvrir fenêtre utilisateur avec l'ID utilisateur
             user_root = tk.Toplevel(self.root)
             from user_window import UserWindow
-            user_app = UserWindow(user_root, self.db, data['username'], machine_name, data['token'], data['id'])
-            # Donner le focus Ã  la nouvelle fenÃªtre
+            _user_app = UserWindow(user_root, self.db, user_name, machine_name, token, user_id)
+            # Donner le focus à la nouvelle fenêtre
             user_root.lift()
             user_root.focus_force()
-            self.show_notification(f"👤 Fenêtre utilisateur ouverte pour {data['username']}")
+            self.show_notification(f"👤 Fenêtre utilisateur ouverte pour {user_name}")
         else:
-            messagebox.showerror("Erreur", data)
+            message = data if isinstance(data, str) else "Nom d'utilisateur ou mot de passe incorrect"
+            messagebox.showerror("Erreur", message)
 
     def open_admin_mode(self):
         username = self.username_entry.get().strip()
@@ -265,21 +278,33 @@ class MainApplication:
         success, data = self.db.login_user(username, password, machine_name)
 
         if success:
-            if data['role'] != 'admin':
+            if not isinstance(data, dict):
+                messagebox.showerror("Erreur", "Données de session invalides")
+                return
+
+            role = data.get('role')
+            if role != 'admin':
                 messagebox.showinfo("Accès refusé", "Seuls les administrateurs peuvent accéder au mode Admin.\n"
                                                     "Veuillez vous connecter avec un compte administrateur.")
+                return
+
+            admin_name = data.get('username')
+            token = data.get('token')
+            if not admin_name or not token:
+                messagebox.showerror("Erreur", "Données administrateur manquantes")
                 return
 
             # Ouvrir fenêtre admin
             admin_root = tk.Toplevel(self.root)
             from admin_window import AdminWindow
-            admin_app = AdminWindow(admin_root, self.db, data['username'], data['token'])
-            # Donner le focus Ã  la nouvelle fenÃªtre
+            _admin_app = AdminWindow(admin_root, self.db, admin_name, token)
+            # Donner le focus à la nouvelle fenêtre
             admin_root.lift()
             admin_root.focus_force()
-            self.show_notification(f"👑 Fenêtre administrateur ouverte pour {data['username']}")
+            self.show_notification(f"👑 Fenêtre administrateur ouverte pour {admin_name}")
         else:
-            messagebox.showerror("Erreur", data)
+            message = data if isinstance(data, str) else "Nom d'utilisateur ou mot de passe incorrect"
+            messagebox.showerror("Erreur", message)
 
     def show_notification(self, message):
         notification = tk.Toplevel(self.root)

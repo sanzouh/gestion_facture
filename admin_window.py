@@ -38,12 +38,12 @@ class AdminWindow:
         self.start_auto_refresh()
 
     def on_closing(self):
-        if messagebox.askyesno("Déconnexion", "Voulez-vous vous déconnecter et fermer cette fenêtre?"):
+        if messagebox.askyesno("Déconnexion", "Voulez-vous vous déconnecter et fermer cette fenêtre?", parent=self.root):
             self.db.logout_user(self.token)
             self.root.destroy()
 
     def logout(self):
-        if messagebox.askyesno("Déconnexion", "Êtes-vous sûr de vouloir vous déconnecter?"):
+        if messagebox.askyesno("Déconnexion", "Êtes-vous sûr de vouloir vous déconnecter?", parent=self.root):
             self.db.logout_user(self.token)
             self.root.destroy()
 
@@ -363,7 +363,8 @@ class AdminWindow:
                     f.write(f"  Requête SQL: {audit[10]}\n")
                     f.write("-" * 100 + "\n")
 
-            messagebox.showinfo("Export réussi", f"L'audit a été exporté dans le fichier:\n{filename}")
+            messagebox.showinfo("Export réussi", f"L'audit a été exporté dans le fichier:\n{filename}", parent=self.root)
 
         except Exception as e:
-            messagebox.showerror("Erreur", f"Erreur lors de l'export: {str(e)}")
+            messagebox.showerror("Erreur", f"Erreur lors de l'export: {str(e)}", parent=self.root)
+
