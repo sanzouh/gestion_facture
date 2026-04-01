@@ -1,0 +1,4 @@
+tuto_utilisation.txt
+.venv
+__pycache__/
+*.pyc
