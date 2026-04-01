@@ -298,13 +298,17 @@ class Database:
         self.conn.commit()
         return True, self.cursor.lastrowid
 
-    def update_facture(self, num_facture, nom, date_facture, montant, statut=None, categorie=None):
-        session = self.get_current_session()
-        if not session:
-            return False, "Session non trouvée"
+    def update_facture(self, num_facture, nom, date_facture, montant, statut=None, categorie=None, user_id=None):
+        updated_by = None
 
-        user_id = session[2]
-        updated_by = session[0]
+        if user_id is None:
+            session = self.get_current_session()
+            if not session:
+                return False, "Session non trouvée"
+            user_id = session[2]
+            updated_by = session[0]
+        else:
+            updated_by = str(user_id)
 
         # Vérifier que la facture appartient à l'utilisateur
         self.cursor.execute('SELECT user_id FROM facture WHERE num_facture = ?', (num_facture,))
@@ -327,12 +331,12 @@ class Database:
         self.conn.commit()
         return True, "Modifié"
 
-    def delete_facture(self, num_facture):
-        session = self.get_current_session()
-        if not session:
-            return False, "Session non trouvée"
-
-        user_id = session[2]
+    def delete_facture(self, num_facture, user_id=None):
+        if user_id is None:
+            session = self.get_current_session()
+            if not session:
+                return False, "Session non trouvée"
+            user_id = session[2]
 
         # Vérifier que la facture appartient à l'utilisateur
         self.cursor.execute('SELECT user_id FROM facture WHERE num_facture = ?', (num_facture,))

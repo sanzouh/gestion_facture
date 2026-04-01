@@ -327,7 +327,7 @@ class UserWindow:
             montant = float(montant.replace(',', '.'))
             datetime.strptime(date_facture, "%Y-%m-%d")
 
-            success, message = self.db.update_facture(num_facture, nom, date_facture, montant, statut, categorie)
+            success, message = self.db.update_facture(num_facture, nom, date_facture, montant, statut, categorie, self.user_id)
             if success:
                 self.refresh_factures()
                 self.clear_form()
@@ -349,7 +349,7 @@ class UserWindow:
 
         if messagebox.askyesno("Confirmation",
                                f"⚠️ Êtes-vous sûr de vouloir supprimer la facture N°{num_facture} de {nom_client}?", parent=self.root):
-            success, message = self.db.delete_facture(num_facture)
+            success, message = self.db.delete_facture(num_facture, self.user_id)
             if success:
                 self.refresh_factures()
                 self.clear_form()
