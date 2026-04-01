@@ -10,7 +10,12 @@ class MainApplication:
     def __init__(self):
         self.root = tk.Tk()
         self.root.title("Gestion des Factures - Menu Principal")
-        self.root.geometry("650x550")
+        # Taille plus confortable + redimensionnable
+        self.window_width = 700
+        self.window_height = 840
+        self.root.geometry(f"{self.window_width}x{self.window_height}")
+        self.root.minsize(700, 840)
+        self.root.resizable(True, True)
         self.root.configure(bg='#f0f4f8')
 
         self.center_window()
@@ -20,8 +25,10 @@ class MainApplication:
 
     def center_window(self):
         self.root.update_idletasks()
-        x = (self.root.winfo_screenwidth() // 2) - (650 // 2)
-        y = (self.root.winfo_screenheight() // 2) - (550 // 2)
+        w = getattr(self, "window_width", 650)
+        h = getattr(self, "window_height", 550)
+        x = (self.root.winfo_screenwidth() // 2) - (w // 2)
+        y = (self.root.winfo_screenheight() // 2) - (h // 2)
         self.root.geometry(f'+{x}+{y}')
 
     def create_main_interface(self):
