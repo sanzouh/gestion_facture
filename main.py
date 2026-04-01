@@ -238,6 +238,9 @@ class MainApplication:
             user_root = tk.Toplevel(self.root)
             from user_window import UserWindow
             user_app = UserWindow(user_root, self.db, data['username'], machine_name, data['token'], data['id'])
+            # Donner le focus Ã  la nouvelle fenÃªtre
+            user_root.lift()
+            user_root.focus_force()
             self.show_notification(f"👤 Fenêtre utilisateur ouverte pour {data['username']}")
         else:
             messagebox.showerror("Erreur", data)
@@ -264,6 +267,9 @@ class MainApplication:
             admin_root = tk.Toplevel(self.root)
             from admin_window import AdminWindow
             admin_app = AdminWindow(admin_root, self.db, data['username'], data['token'])
+            # Donner le focus Ã  la nouvelle fenÃªtre
+            admin_root.lift()
+            admin_root.focus_force()
             self.show_notification(f"👑 Fenêtre administrateur ouverte pour {data['username']}")
         else:
             messagebox.showerror("Erreur", data)
