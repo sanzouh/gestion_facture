@@ -269,6 +269,17 @@ class UserWindow:
     def format_currency(self, amount):
         return f"{amount:,.0f} {self.currency_symbol}".replace(',', ' ')
 
+    def facture_to_tree_values(self, facture):
+        num_facture = facture[0]
+        nom = facture[2]
+        date_facture = facture[3]
+        montant = facture[4]
+        statut = facture[5]
+        categorie = facture[6]
+        if isinstance(montant, (int, float)):
+            montant = self.format_currency(montant)
+        return [num_facture, nom, date_facture, montant, statut, categorie]
+
     def add_facture(self):
         nom = self.nom_entry.get().strip()
         date_facture = self.date_entry.get().strip()
@@ -396,9 +407,7 @@ class UserWindow:
             for item in result_tree.get_children():
                 result_tree.delete(item)
             for result in results:
-                values = list(result[1:])  # Skip user_id
-                if len(values) > 3 and isinstance(values[3], (int, float)):
-                    values[3] = self.format_currency(values[3])
+                values = self.facture_to_tree_values(result)
                 result_tree.insert('', tk.END, values=values)
 
             result_count_label = tk.Label(result_frame, text=f"📊 {len(results)} résultat(s) trouvé(s)",
@@ -418,7 +427,7 @@ class UserWindow:
             self.date_entry.delete(0, tk.END)
             self.date_entry.insert(0, values[2])
             self.montant_entry.delete(0, tk.END)
-            montant_value = values[3].replace(f' {self.currency_symbol}', '').replace(' ', '')
+            montant_value = str(values[3]).replace(f' {self.currency_symbol}', '').replace(' ', '')
             self.montant_entry.insert(0, montant_value)
             if len(values) > 4:
                 self.statut_combo.set(values[4])
@@ -441,9 +450,7 @@ class UserWindow:
 
         factures = self.db.get_factures_for_user(self.user_id)
         for facture in factures:
-            values = list(facture[1:])  # Enlever user_id
-            if len(values) > 3 and isinstance(values[3], (int, float)):
-                values[3] = self.format_currency(values[3])
+            values = self.facture_to_tree_values(facture)
             self.facture_tree.insert('', tk.END, values=values)
 
         self.status_bar.config(text=f"✅ {len(factures)} facture(s) chargée(s) - Connecté en tant que: {self.username}")
