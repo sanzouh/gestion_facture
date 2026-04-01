@@ -71,6 +71,8 @@ class MainApplication:
         self.password_entry = tk.Entry(login_frame, width=40, font=('Arial', 11),
                                        bg='white', relief=tk.SOLID, bd=1, show="•")
         self.password_entry.pack(fill=tk.X, pady=(5, 15))
+        # Entrée rapide: Entrée valide la connexion utilisateur
+        self.password_entry.bind("<Return>", lambda e: self.open_user_mode())
 
         # Boutons d'ouverture
         btn_frame = tk.Frame(login_frame, bg='white')
@@ -81,12 +83,16 @@ class MainApplication:
                              bg='#28a745', fg='white', font=('Arial', 10, 'bold'),
                              padx=20, pady=8, relief=tk.FLAT, cursor='hand2')
         user_btn.pack(side=tk.LEFT, padx=10)
+        user_btn.configure(takefocus=1)
+        user_btn.bind("<Return>", lambda e: self.open_user_mode())
 
         admin_btn = tk.Button(btn_frame, text="👑 MODE ADMINISTRATEUR",
                               command=self.open_admin_mode,
                               bg='#4a90e2', fg='white', font=('Arial', 10, 'bold'),
                               padx=20, pady=8, relief=tk.FLAT, cursor='hand2')
         admin_btn.pack(side=tk.LEFT, padx=10)
+        admin_btn.configure(takefocus=1)
+        admin_btn.bind("<Return>", lambda e: self.open_admin_mode())
 
         # Bouton inscription
         reg_btn = tk.Button(content_frame, text="📝 CRÉER UN COMPTE",
@@ -94,6 +100,8 @@ class MainApplication:
                             bg='#ffc107', fg='#856404', font=('Arial', 10, 'bold'),
                             padx=20, pady=8, relief=tk.FLAT, cursor='hand2')
         reg_btn.pack(pady=10)
+        reg_btn.configure(takefocus=1)
+        reg_btn.bind("<Return>", lambda e: self.open_register_window())
 
         # Informations
         info_frame = tk.Frame(content_frame, bg='#fff3cd', padx=10, pady=10)
@@ -343,3 +351,4 @@ class MainApplication:
 
 if __name__ == "__main__":
     app = MainApplication()
+
