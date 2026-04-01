@@ -2,8 +2,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from database import Database
 import socket
-from admin_window import AdminWindow
-from user_window import UserWindow
+# from admin_window import AdminWindow
+# from user_window import UserWindow
 
 
 class MainApplication:

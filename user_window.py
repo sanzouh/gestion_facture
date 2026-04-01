@@ -35,12 +35,12 @@ class UserWindow:
         self.refresh_factures()
 
     def on_closing(self):
-        if messagebox.askyesno("Déconnexion", "Voulez-vous vous déconnecter et fermer cette fenêtre?"):
+        if messagebox.askyesno("Déconnexion", "Voulez-vous vous déconnecter et fermer cette fenêtre?", parent=self.root):
             self.db.logout_user(self.token)
             self.root.destroy()
 
     def logout(self):
-        if messagebox.askyesno("Déconnexion", "Êtes-vous sûr de vouloir vous déconnecter?"):
+        if messagebox.askyesno("Déconnexion", "Êtes-vous sûr de vouloir vous déconnecter?", parent=self.root):
             self.db.logout_user(self.token)
             self.root.destroy()
 
@@ -288,7 +288,7 @@ class UserWindow:
         statut = self.statut_combo.get()
 
         if not nom or not date_facture or not montant:
-            messagebox.showwarning("Champs manquants", "Veuillez remplir tous les champs")
+            messagebox.showwarning("Champs manquants", "Veuillez remplir tous les champs", parent=self.root)
             return
 
         try:
@@ -302,14 +302,14 @@ class UserWindow:
                 self.status_bar.config(text=f"✅ Facture ajoutée avec succès! Montant: {self.format_currency(montant)}")
                 self.root.after(3000, lambda: self.status_bar.config(text=f"Connecté en tant que: {self.username}"))
             else:
-                messagebox.showerror("Erreur", result)
+                messagebox.showerror("Erreur", result, parent=self.root)
         except ValueError as e:
-            messagebox.showerror("Erreur", f"Format invalide: {str(e)}")
+            messagebox.showerror("Erreur", f"Format invalide: {str(e)}", parent=self.root)
 
     def update_facture(self):
         selected = self.facture_tree.selection()
         if not selected:
-            messagebox.showwarning("Sélection requise", "Veuillez sélectionner une facture")
+            messagebox.showwarning("Sélection requise", "Veuillez sélectionner une facture", parent=self.root)
             return
 
         nom = self.nom_entry.get().strip()
@@ -319,7 +319,7 @@ class UserWindow:
         statut = self.statut_combo.get()
 
         if not nom or not date_facture or not montant:
-            messagebox.showwarning("Champs manquants", "Veuillez remplir tous les champs")
+            messagebox.showwarning("Champs manquants", "Veuillez remplir tous les champs", parent=self.root)
             return
 
         try:
@@ -334,21 +334,21 @@ class UserWindow:
                 self.status_bar.config(text=f"✏️ Facture N°{num_facture} modifiée avec succès!")
                 self.root.after(3000, lambda: self.status_bar.config(text=f"Connecté en tant que: {self.username}"))
             else:
-                messagebox.showerror("Erreur", message)
+                messagebox.showerror("Erreur", message, parent=self.root)
         except ValueError as e:
-            messagebox.showerror("Erreur", f"Format invalide: {str(e)}")
+            messagebox.showerror("Erreur", f"Format invalide: {str(e)}", parent=self.root)
 
     def delete_facture(self):
         selected = self.facture_tree.selection()
         if not selected:
-            messagebox.showwarning("Sélection requise", "Veuillez sélectionner une facture")
+            messagebox.showwarning("Sélection requise", "Veuillez sélectionner une facture", parent=self.root)
             return
 
         num_facture = self.facture_tree.item(selected[0])['values'][0]
         nom_client = self.facture_tree.item(selected[0])['values'][1]
 
         if messagebox.askyesno("Confirmation",
-                               f"⚠️ Êtes-vous sûr de vouloir supprimer la facture N°{num_facture} de {nom_client}?"):
+                               f"⚠️ Êtes-vous sûr de vouloir supprimer la facture N°{num_facture} de {nom_client}?", parent=self.root):
             success, message = self.db.delete_facture(num_facture)
             if success:
                 self.refresh_factures()
@@ -356,7 +356,7 @@ class UserWindow:
                 self.status_bar.config(text=f"🗑️ Facture N°{num_facture} supprimée avec succès!")
                 self.root.after(3000, lambda: self.status_bar.config(text=f"Connecté en tant que: {self.username}"))
             else:
-                messagebox.showerror("Erreur", message)
+                messagebox.showerror("Erreur", message, parent=self.root)
 
     def show_search_dialog(self):
         dialog = tk.Toplevel(self.root)
